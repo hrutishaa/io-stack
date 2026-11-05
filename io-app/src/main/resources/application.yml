@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: io-stack
+  datasource:
+    url: jdbc:h2:mem:iostack;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+info:
+  app:
+    name: io-stack
+    description: AI glasses software stack
+
+io:
+  qa:
+    window-minutes: 120
+    max-items: 200
+    max-context: 8
+  llm:
+    enabled: ${IO_LLM_ENABLED:false}
+    base-url: ${IO_LLM_BASE_URL:https://api.openai.com/v1}
+    api-key: ${IO_LLM_API_KEY:}
+    model: ${IO_LLM_MODEL:gpt-4o-mini}
+
+logging:
+  level:
+    com.hrutishaa.iostack: INFO

@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-iostack}
+      POSTGRES_USER: ${POSTGRES_USER:-iostack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iostack}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iostack} -d ${POSTGRES_DB:-iostack}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-iostack}
+      POSTGRES_USER: ${POSTGRES_USER:-iostack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iostack}
+      IO_LLM_ENABLED: ${IO_LLM_ENABLED:-false}
+      IO_LLM_BASE_URL: ${IO_LLM_BASE_URL:-https://api.openai.com/v1}
+      IO_LLM_API_KEY: ${IO_LLM_API_KEY:-}
+      IO_LLM_MODEL: ${IO_LLM_MODEL:-gpt-4o-mini}
+    depends_on:
+      db:
+        condition: service_healthy

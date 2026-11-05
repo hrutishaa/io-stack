@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>io-stack</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="mark">io-stack</p>
+      <p class="tag">Glasses software. Listen, remember, answer, note, read. No headset required.</p>
+    </div>
+    <form id="session-form" class="session">
+      <label for="session">Session</label>
+      <input id="session" name="session" value="demo" autocomplete="off" spellcheck="false">
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="sample">Run sample</button>
+      <button type="button" id="reset">Reset</button>
+    </form>
+  </header>
+  <p id="status" class="status" role="status">Ready.</p>
+  <div id="devices" class="devices"></div>
+
+  <main>
+    <section class="panel">
+      <header>
+        <h2>Listen</h2>
+        <p>Text the microphone pipeline would hand over after speech recognition.</p>
+      </header>
+      <form id="listen-form">
+        <label for="heard">Heard</label>
+        <textarea id="heard" rows="4" placeholder="Design review moved to Thursday at 3pm in studio B."></textarea>
+        <div class="row">
+          <label>Speaker
+            <select id="speaker">
+              <option value="user">user</option>
+              <option value="other">other</option>
+              <option value="unknown">unknown</option>
+            </select>
+          </label>
+          <button type="submit">Ingest</button>
+        </div>
+      </form>
+      <ul id="transcripts" class="feed"></ul>
+    </section>
+
+    <section class="panel">
+      <header>
+        <h2>Ask</h2>
+        <p>Answer from the last two hours of this session. Offline extractive engine by default.</p>
+      </header>
+      <form id="ask-form">
+        <label for="question">Question</label>
+        <textarea id="question" rows="3" placeholder="When is the design review and where is it?"></textarea>
+        <button type="submit">Answer</button>
+      </form>
+      <article id="answer" class="answer" hidden>
+        <p id="answer-text"></p>
+        <p id="answer-meta" class="meta"></p>
+        <ul id="citations"></ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <header>
+        <h2>Note</h2>
+        <p>A note joins the same memory the question engine reads.</p>
+      </header>
+      <form id="note-form">
+        <label for="note-title">Title</label>
+        <input id="note-title" placeholder="Before Thursday">
+        <label for="note-body">Body</label>
+        <textarea id="note-body" rows="3" placeholder="Send Priya the occlusion study."></textarea>
+        <label for="note-tags">Tags</label>
+        <input id="note-tags" placeholder="follow-up">
+        <button type="submit">Save note</button>
+      </form>
+      <ul id="notes" class="feed"></ul>
+    </section>
+
+    <section class="panel">
+      <header>
+        <h2>Screen</h2>
+        <p>OCR text, or a camera-stub capture that pretends the frame already contains this text.</p>
+      </header>
+      <form id="ocr-form">
+        <label for="ocr-label">Label</label>
+        <input id="ocr-label" value="laptop">
+        <label for="ocr-text">Text</label>
+        <textarea id="ocr-text" rows="3" placeholder="Studio B — capacity 8 — display cart 2"></textarea>
+        <div class="row">
+          <button type="submit">Ingest text</button>
+          <button type="button" id="ocr-capture">Capture frame</button>
+        </div>
+      </form>
+      <form id="search-form" class="search">
+        <label for="ocr-query">Search</label>
+        <div class="row">
+          <input id="ocr-query" placeholder="cart">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <ul id="ocr" class="feed"></ul>
+    </section>
+
+    <section class="panel span">
+      <header>
+        <h2>Memory</h2>
+        <p>What this session currently holds.</p>
+      </header>
+      <ul id="memory" class="feed memory"></ul>
+    </section>
+  </main>
+
+  <footer id="hud" class="hud">
+    <p class="hud-kicker">Display</p>
+    <p id="hud-title">No card</p>
+    <p id="hud-body">The waveguide stub is clear.</p>
+    <p id="hud-footer" class="meta"></p>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
